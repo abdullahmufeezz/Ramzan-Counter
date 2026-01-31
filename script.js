@@ -1,0 +1,42 @@
+const dayEl = document.getElementById('day');
+const hourEl = document.getElementById('hour');
+const minuteEl = document.getElementById('minute');
+const secondEl = document.getElementById('second');
+
+const Ramadan = new Date('Febury 17, 2026 18:38:00').getTime();
+
+updateCountdown()
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const gap = Ramadan - now;
+
+  const second = 1000;
+  const minute = second * 60;
+  const hour = minute * 60;
+  const day = hour * 24;
+
+  const d = Math.floor(gap / day);
+  const h = Math.floor((gap % day) / hour);
+  const m = Math.floor((gap % hour) / minute);
+  const s = Math.floor((gap % minute) / second);
+
+  dayEl.innerText = d;
+  hourEl.innerText = h;
+  minuteEl.innerText = m;
+  secondEl.innerText = s;
+
+  setTimeout(updateCountdown, 1000)
+}
+const bgMusic = document.getElementById('bgMusic');
+const pauseButton = document.getElementById('pauseButton');
+
+pauseButton.addEventListener('click', () => {
+  if (bgMusic.paused) {
+    bgMusic.play();
+    pauseButton.textContent = 'Pause Music';
+  } else {
+    bgMusic.pause();
+    pauseButton.textContent = 'Play Music';
+  }
+});
