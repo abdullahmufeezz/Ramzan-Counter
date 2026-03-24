@@ -3,7 +3,7 @@ const hourEl = document.getElementById('hour');
 const minuteEl = document.getElementById('minute');
 const secondEl = document.getElementById('second');
 
-const Ramadan = new Date('Febury 17, 2026 18:38:00').getTime();
+const Ramadan = new Date('Febury 7, 2027 18:38:00').getTime();
 
 updateCountdown()
 
